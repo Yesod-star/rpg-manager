@@ -1,0 +1,82 @@
+<h1>{{ editingId ? 'Editar' : 'Criar' }} Personagem</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()" class="form-container">
+
+  <!-- Nome -->
+  <div class="form-group">
+    <label>Nome</label>
+    <input formControlName="name" />
+  </div>
+
+  <!-- Atributos -->
+  <section class="card">
+    <div class="card-header">
+      <h3>Atributos</h3>
+      <button type="button" (click)="addAttribute()">+ Atributo</button>
+    </div>
+
+    <div formArrayName="attributes">
+      <div class="row" *ngFor="let attr of attributes.controls; let i = index" [formGroupName]="i">
+        <input placeholder="Nome" formControlName="key" />
+        <input type="number" formControlName="value" />
+        <button type="button" (click)="removeAttribute(i)">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="card">
+    <div class="card-header">
+      <h3>Skills</h3>
+      <button type="button" (click)="addSkill()">+ Skill</button>
+    </div>
+
+    <div formArrayName="skills">
+      <div class="row" *ngFor="let s of skills.controls; let i = index" [formGroupName]="i">
+        <input placeholder="Nome" formControlName="name" />
+        <input placeholder="Descrição" formControlName="description" />
+        <input type="number" placeholder="Nível" formControlName="level" />
+        <button type="button" (click)="removeSkill(i)">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Magias -->
+  <section class="card">
+    <div class="card-header">
+      <h3>Magias</h3>
+      <button type="button" (click)="addSpell()">+ Magia</button>
+    </div>
+
+    <div formArrayName="spells">
+      <div class="row" *ngFor="let s of spells.controls; let i = index" [formGroupName]="i">
+        <input placeholder="Nome" formControlName="name" />
+        <input placeholder="Descrição" formControlName="description" />
+        <input type="number" placeholder="Custo" formControlName="cost" />
+        <button type="button" (click)="removeSpell(i)">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipamentos -->
+  <section class="card">
+    <div class="card-header">
+      <h3>Equipamentos</h3>
+      <button type="button" (click)="addEquipment()">+ Equipamento</button>
+    </div>
+
+    <div formArrayName="equipment">
+      <div class="equipment-box" *ngFor="let e of equipment.controls; let i = index" [formGroup]="asFormGroup(e)">
+
+        <div class="row">
+          <input placeholder="Nome" formControlName="name" />
+          <input placeholder="Tipo" formControlName="type" />
+          <button type="button" (click)="removeEquipment(i)">✕</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button type="submit" class="submit-btn">Salvar</button>
+
+</form>

@@ -1,0 +1,30 @@
+<div class="list-container">
+
+  <div class="header">
+    <h1>Personagens</h1>
+    <a routerLink="/create" class="create-btn">+ Novo</a>
+  </div>
+
+  <div class="grid" *ngIf="characters$ | async as characters">
+
+    <div class="card" *ngFor="let c of characters">
+
+      <div class="card-header">
+        <h3>{{ c.name }}</h3>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Atributos:</strong> {{ c.attributes | keyvalue | json }}</p>
+      </div>
+
+      <div class="card-actions">
+        <a [routerLink]="['/character', c.id]">Ver</a>
+        <a [routerLink]="['/character', c.id, 'edit']">Editar</a>
+        <button (click)="delete(c.id)" class="danger">Excluir</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

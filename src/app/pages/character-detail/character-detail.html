@@ -1,0 +1,59 @@
+<div class="detail-container" *ngIf="character as c">
+
+  <h1>{{ c.name }}</h1>
+
+  <!-- Atributos -->
+  <section class="card">
+    <h3>Atributos</h3>
+    <div class="grid">
+      <div class="item" *ngFor="let attr of c.attributes | keyvalue">
+        <span class="label">{{ attr.key }}</span>
+        <span class="value">{{ attr.value }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="card" *ngIf="c.skills.length">
+    <h3>Skills</h3>
+    <div class="list">
+      <div class="list-item" *ngFor="let s of c.skills">
+        <strong>{{ s.name }}</strong>
+        <p>{{ s.description }}</p>
+        <span class="tag">Nível: {{ s.level }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Magias -->
+  <section class="card" *ngIf="c.spells.length">
+    <h3>Magias</h3>
+    <div class="list">
+      <div class="list-item" *ngFor="let s of c.spells">
+        <strong>{{ s.name }}</strong>
+        <p>{{ s.description }}</p>
+        <span class="tag">Custo: {{ s.cost }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipamentos -->
+  <section class="card" *ngIf="c.equipment.length">
+    <h3>Equipamentos</h3>
+
+    <div class="equipment" *ngFor="let e of c.equipment">
+      <div class="equipment-header">
+        <strong>{{ e.name }}</strong>
+        <span class="tag">{{ e.type }}</span>
+      </div>
+
+      <div class="grid small" *ngIf="e.attributes">
+        <div class="item" *ngFor="let attr of e.attributes | keyvalue">
+          <span class="label">{{ attr.key }}</span>
+          <span class="value">{{ attr.value }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
