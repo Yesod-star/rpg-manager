@@ -1,0 +1,610 @@
+/* =========================================
+   RPG GRIMOIRE — Dark Fantasy Theme
+   by Claude for your Portfolio Project
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+/* ─── CSS Variables ─── */
+:root {
+  --parchment:     #1a1209;
+  --parchment-mid: #221a0e;
+  --parchment-card:#2a1f10;
+  --parchment-lift:#342813;
+  --ink:           #e8d8b0;
+  --ink-muted:     #9e8a65;
+  --ink-faint:     #5c4e35;
+  --gold:          #c9922a;
+  --gold-bright:   #f0c060;
+  --gold-dark:     #7a5516;
+  --crimson:       #8b1a1a;
+  --crimson-bright:#c0392b;
+  --ember:         #d4570a;
+  --rune-glow:     rgba(201, 146, 42, 0.18);
+  --border-rune:   rgba(201, 146, 42, 0.35);
+  --border-worn:   rgba(201, 146, 42, 0.15);
+
+  --font-title: 'Cinzel Decorative', serif;
+  --font-body:  'Cinzel', serif;
+  --font-lore:  'IM Fell English', serif;
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(201,146,42,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(139,26,26,0.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ─── Typography ─── */
+h1 {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  color: var(--gold-bright);
+  text-align: center;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-shadow: 0 0 30px rgba(240,192,96,0.3), 0 2px 4px rgba(0,0,0,0.8);
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── Page Layout ─── */
+.list-container,
+.detail-container,
+.form-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/* ─── Section Divider Ornament ─── */
+.card + .card {
+  margin-top: 1.5rem;
+}
+
+/* ─── Cards ─── */
+.card {
+  background: var(--parchment-card);
+  border: 1px solid var(--border-rune);
+  border-radius: 3px;
+  padding: 1.4rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.6;
+}
+.card::before { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+.card::after  { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+.card:hover {
+  border-color: rgba(201,146,42,0.6);
+  box-shadow: 0 0 18px rgba(201,146,42,0.08), inset 0 0 30px rgba(201,146,42,0.03);
+}
+
+/* ─── Card Header (title + action button row) ─── */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-worn);
+  gap: 1rem;
+}
+
+.card-header h3::before {
+  content: '⸻ ';
+  color: var(--gold-dark);
+  letter-spacing: 0;
+}
+
+/* ─── Grid (list view) ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── Character Cards (list view) ─── */
+.list-container .card {
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.list-container .card .card-header {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.list-container .card h3 {
+  font-size: 0.95rem;
+}
+
+/* ─── Card Actions ─── */
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.card-actions a,
+.card-actions button {
+  flex: 1;
+  text-align: center;
+  padding: 0.38rem 0.6rem;
+  border: 1px solid var(--border-rune);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.card-actions a:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: rgba(201,146,42,0.07);
+}
+
+.card-actions button.danger {
+  border-color: rgba(139,26,26,0.4);
+  color: #a05050;
+}
+
+.card-actions button.danger:hover {
+  color: #e87070;
+  border-color: var(--crimson-bright);
+  background: rgba(139,26,26,0.1);
+}
+
+/* ─── Page Header (list view) ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.create-btn {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.create-btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 2px;
+  background: var(--rune-glow);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.create-btn:hover::before { opacity: 1; }
+.create-btn:hover {
+  color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(201,146,42,0.25);
+}
+
+/* ─── Form ─── */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ─── Inputs ─── */
+input[type="text"],
+input:not([type]),
+input[type="number"] {
+  background: var(--parchment);
+  border: 1px solid var(--ink-faint);
+  color: var(--ink);
+  font-family: var(--font-lore);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201,146,42,0.12);
+}
+
+input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ─── Inline row (attribute/skill rows) ─── */
+.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-worn);
+}
+
+.row:last-child { border-bottom: none; }
+
+.row input[type="number"] {
+  width: 80px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* ─── Equipment box ─── */
+.equipment-box {
+  background: var(--parchment-lift);
+  border: 1px solid var(--border-worn);
+  border-radius: 2px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.equipment-box:last-child { margin-bottom: 0; }
+
+/* ─── Buttons ─── */
+button[type="button"] {
+  background: transparent;
+  border: 1px solid var(--border-rune);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+button[type="button"]:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: rgba(201,146,42,0.07);
+}
+
+/* Remove/delete button (✕) */
+button[type="button"]:has(+ *),
+.row button,
+.equipment-box button {
+  border-color: rgba(139,26,26,0.3);
+  color: #7a4040;
+  padding: 0.3rem 0.55rem;
+}
+
+.row button:hover,
+.equipment-box button:hover {
+  color: #e87070;
+  border-color: var(--crimson-bright);
+  background: rgba(139,26,26,0.1);
+}
+
+/* ─── Submit Button ─── */
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: linear-gradient(135deg, #6b3a0e 0%, #4a2608 50%, #6b3a0e 100%);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(240,192,96,0.12), transparent, rgba(240,192,96,0.12));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.submit-btn:hover::before { opacity: 1; }
+.submit-btn:hover {
+  box-shadow: 0 0 20px rgba(201,146,42,0.3);
+  color: #fff8e0;
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* ─── Detail View ─── */
+.detail-container .header {
+  flex-direction: column;
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-rune);
+  position: relative;
+}
+
+.detail-container .header::after {
+  content: '✦';
+  position: absolute;
+  bottom: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--parchment);
+  padding: 0 0.6rem;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+/* ─── Attributes grid ─── */
+.detail-container .grid {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.detail-container .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  background: var(--parchment-lift);
+  border: 1px solid var(--border-worn);
+  border-radius: 2px;
+  text-align: center;
+  gap: 0.2rem;
+  transition: border-color 0.2s ease;
+}
+
+.detail-container .item:hover {
+  border-color: var(--border-rune);
+}
+
+.detail-container .item .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.detail-container .item .value {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: var(--gold-bright);
+  text-shadow: 0 0 12px rgba(240,192,96,0.25);
+  line-height: 1;
+}
+
+/* ─── Lists (skills / spells) ─── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.list-item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-worn);
+}
+
+.list-item:last-child { border-bottom: none; }
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.list-header strong {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+}
+
+.list-item p {
+  font-family: var(--font-lore);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.list-item.spell .list-header strong::before {
+  content: '✦ ';
+  color: var(--gold-dark);
+  font-size: 0.7rem;
+}
+
+/* ─── Badge (spell cost) ─── */
+.badge {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dark);
+  background: rgba(122,85,22,0.2);
+  padding: 0.15rem 0.55rem;
+  border-radius: 2px;
+}
+
+/* ─── Equipment (detail view) ─── */
+.equipment {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-worn);
+}
+
+.equipment:last-child { border-bottom: none; }
+
+.equipment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.equipment-header strong {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--parchment-lift);
+  border: 1px solid var(--border-worn);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+}
+
+.tag.damage {
+  color: #c06060;
+  border-color: rgba(139,26,26,0.3);
+  background: rgba(139,26,26,0.08);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--parchment); }
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(201,146,42,0.25);
+  color: var(--gold-bright);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .list-container,
+  .detail-container,
+  .form-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .row input[type="number"] {
+    width: 70px;
+  }
+
+  .detail-container .grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}

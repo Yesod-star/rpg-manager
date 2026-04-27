@@ -45,6 +45,7 @@ export class CharacterCreate implements OnInit {
     if (id) {
       this.editingId = id;
       const character = this.service.getById(id);
+      console.log(character)
 
       if (character) {
         this.form.patchValue({ name: character.name });
@@ -59,7 +60,6 @@ export class CharacterCreate implements OnInit {
           this.skills.push(this.fb.group({
             name: [s.name],
             description: [s.description],
-            level: [s.level]
           }));
         });
 
@@ -74,25 +74,15 @@ export class CharacterCreate implements OnInit {
 
         // ✅ Load equipment (was missing)
         (character.equipment ?? []).forEach((e: any) => {
-          const eqGroup = this.fb.group({
+          this.equipment.push(this.fb.group({
             name: [e.name],
-            type: [e.type],
-            attributes: this.fb.array([])
-          });
-
-          Object.entries(e.attributes ?? {}).forEach(([key, value]) => {
-            (eqGroup.get('attributes') as FormArray).push(
-              this.fb.group({ key: [key], value: [value] })
-            );
-          });
-
-          this.equipment.push(eqGroup);
+            description: [e.description],
+            damage: [e.damage]
+          }));
         });
       }
     }
   }
-
-  // --- Getters ---
 
   get attributes(): FormArray {
     return this.form.get('attributes') as FormArray;
@@ -110,48 +100,31 @@ export class CharacterCreate implements OnInit {
     return this.form.get('equipment') as FormArray;
   }
 
-  getEquipmentAttributes(equipIndex: number): FormArray {
-    return this.equipment.at(equipIndex).get('attributes') as FormArray;
-  }
-
-  // --- Add methods ---
-
   addAttribute() {
     this.attributes.push(this.fb.group({ key: [''], value: [0] }));
   }
 
   addSkill() {
-    this.skills.push(this.fb.group({ name: [''], description: [''], level: [0] }));
+    this.skills.push(this.fb.group({ name: [''], description: [''] }));
   }
 
   addSpell() {
-    this.spells.push(this.fb.group({ name: [''], description: [''], cost: [0] }));
+    this.spells.push(this.fb.group({ name: [''], description: [''], cost: ['0'], }));
   }
 
   addEquipment() {
     this.equipment.push(this.fb.group({
       name: [''],
-      type: [''],
-      attributes: this.fb.array([])
+      description: [''],
+      damage: ['']
     }));
   }
 
-  addEquipmentAttribute(equipIndex: number) {
-    this.getEquipmentAttributes(equipIndex).push(
-      this.fb.group({ key: [''], value: [0] })
-    );
-  }
 
-  // ✅ Remove methods (were missing entirely)
   removeAttribute(i: number) { this.attributes.removeAt(i); }
   removeSkill(i: number) { this.skills.removeAt(i); }
   removeSpell(i: number) { this.spells.removeAt(i); }
   removeEquipment(i: number) { this.equipment.removeAt(i); }
-  removeEquipmentAttribute(equipIndex: number, attrIndex: number) {
-    this.getEquipmentAttributes(equipIndex).removeAt(attrIndex);
-  }
-
-  // --- Save ---
 
   save() {
     const value = this.form.value;
@@ -167,13 +140,7 @@ export class CharacterCreate implements OnInit {
       attributes: attrs,
       skills: value.skills ?? [],
       spells: value.spells ?? [],
-      equipment: (value.equipment ?? []).map((e: any) => {
-        const eqAttrs: Record<string, number> = {};
-        e.attributes?.forEach((a: any) => {
-          if (a?.key) eqAttrs[a.key] = a.value;
-        });
-        return { name: e.name, type: e.type, attributes: eqAttrs };
-      })
+      equipment: value.equipment ?? []
     };
 
     if (this.editingId) {

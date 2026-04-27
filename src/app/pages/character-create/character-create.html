@@ -35,7 +35,6 @@
       <div class="row" *ngFor="let s of skills.controls; let i = index" [formGroupName]="i">
         <input placeholder="Nome" formControlName="name" />
         <input placeholder="Descrição" formControlName="description" />
-        <input type="number" placeholder="Nível" formControlName="level" />
         <button type="button" (click)="removeSkill(i)">✕</button>
       </div>
     </div>
@@ -70,7 +69,10 @@
 
         <div class="row">
           <input placeholder="Nome" formControlName="name" />
-          <input placeholder="Tipo" formControlName="type" />
+          <input placeholder="Tipo" formControlName="description" />
+        </div>
+        <div class="row">
+          <input placeholder="Dano" formControlName="damage" />
           <button type="button" (click)="removeEquipment(i)">✕</button>
         </div>
       </div>
