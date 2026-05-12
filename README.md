@@ -1,59 +1,90 @@
-# RpgManager
+# ⚔️ RPG Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+> **Offline-first character manager — no login, no backend, no internet required.**
 
-## Development server
+Build and manage complete RPG character sheets directly in your browser. Every stat, skill, spell, and piece of equipment is saved automatically to `localStorage` and ready when you return — even without a connection. Ideal for tabletop sessions in basements, cabins, or anywhere Wi-Fi goes to die.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## ✨ Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Full character sheets** — attributes, skills, spells, and equipment all in one place
+- **100% offline** — works without internet; perfect for mid-campaign use
+- **No account needed** — no login, no server, no data leaving your device
+- **Auto-save** — all changes persist instantly via `localStorage`
+- **Runs in the browser** — just open the file, no install required
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Getting Started
 
 ```bash
-ng generate --help
+# Clone the repository
+git clone https://github.com/your-username/rpg-manager.git
+
+# Open in your browser
+cd rpg-manager
+open index.html
 ```
 
-## Building
+No build step. No `npm install`. Just open `index.html` and start rolling.
 
-To build the project run:
+---
 
-```bash
-ng build
+## 🗂️ Project Structure
+
+```
+rpg-manager/
+├── index.html        # Entry point
+├── style.css         # Styles
+├── app.js            # Core logic & localStorage persistence
+└── README.md
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 💾 Data & Persistence
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+All character data is stored in your browser's `localStorage` under the key `rpg-manager`. Nothing is sent to any server.
 
-```bash
-ng test
-```
+To **back up** a character, export the data as JSON from the app. To **restore**, import the file on any device.
 
-## Running end-to-end tests
+> ⚠️ Clearing browser data or site storage will erase saved characters. Use the export feature to keep permanent copies.
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## 🧩 Character Sheet
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Each character sheet supports:
 
-## Additional Resources
+| Section | Fields |
+|---|---|
+| **Attributes** | STR, DEX, CON, INT, WIS, CHA (or system equivalent) |
+| **Skills** | Proficiency toggles, bonus calculation |
+| **Spells** | Spell slots, spell list, prepared/known tracking |
+| **Equipment** | Item list, weight, quantity, description |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## 🛠️ Built With
+
+- **HTML / CSS / Vanilla JS** — zero dependencies, zero build tools
+- **localStorage API** — client-side persistence
+- **No frameworks, no backend** — intentionally lightweight
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome. For major changes, open an issue first to discuss what you'd like to change.
+
+1. Fork the repo
+2. Create a feature branch (`git checkout -b feature/my-feature`)
+3. Commit your changes (`git commit -m 'add my feature'`)
+4. Push and open a PR
+
+---
+
+## 📄 License
+
+[MIT](LICENSE)
